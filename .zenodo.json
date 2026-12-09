@@ -1,0 +1,110 @@
+{
+  "title": "Exact Reed colorings at every positive degree density for small cliques",
+  "resource_type": {
+    "id": "publication-preprint"
+  },
+  "publication_date": "2026-12-09",
+  "version": "1.0.0",
+  "publisher": "Zenodo",
+  "creators": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-2486-2485"
+          }
+        ]
+      },
+      "affiliations": []
+    },
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Peiwei",
+        "family_name": "Wu",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0008-3096-1669"
+          }
+        ]
+      },
+      "affiliations": []
+    }
+  ],
+  "contributors": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-2486-2485"
+          }
+        ]
+      },
+      "affiliations": [],
+      "role": {
+        "id": "contactperson"
+      }
+    }
+  ],
+  "description": "For every fixed positive c, all sufficiently large graphs on n vertices with maximum degree at least cn and sufficiently small clique fraction admit a coloring within the rounded Reed bound. For a fixed integer r at least three, every color class may have size at most r when the closed maximum degree exceeds 2n/r by a fixed linear margin. For graphs on rK vertices with a linear set of universal vertices and small independence number, minimum degree rK minus 2K plus the independence number guarantees a factor of r-cliques. Odd triangle-free cores give examples one degree below this threshold. Finite block and neighborhood criteria and nine open large-clique bands give additional exact coloring ranges.",
+  "subjects": [
+    {
+      "subject": "Graph coloring"
+    },
+    {
+      "subject": "Reed's conjecture"
+    },
+    {
+      "subject": "Clique factors"
+    },
+    {
+      "subject": "Ramsey–Turán theory"
+    },
+    {
+      "subject": "Regularity lemma"
+    },
+    {
+      "subject": "05C15"
+    },
+    {
+      "subject": "05C70"
+    },
+    {
+      "subject": "05C35"
+    }
+  ],
+  "languages": [
+    {
+      "id": "eng"
+    }
+  ],
+  "rights": [
+    {
+      "id": "cc-by-4.0"
+    },
+    {
+      "id": "mit"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24991036",
+      "scheme": "doi",
+      "relation_type": {
+        "id": "cites"
+      },
+      "resource_type": {
+        "id": "publication-preprint"
+      }
+    }
+  ]
+}

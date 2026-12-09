@@ -1,0 +1,1477 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{29495F}
+\definecolor{teal}{HTML}{287B75}
+\definecolor{umber}{HTML}{986138}
+\hypersetup{pdftitle={Exact Reed colorings at every positive degree density for small cliques},
+ pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Graph coloring and clique factors},
+ pdfkeywords={Reed's conjecture, bounded color classes, clique factors, regularity}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\co}[1]{\overline{#1}}
+\newcommand{\capchi}{\chi_{\le r}}
+\newcommand{\sref}[1]{Section~\ref{#1}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{Exact Reed colorings at every\\positive degree density for small cliques}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.
+ ORCID \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}.}
+ \and Peiwei Wu\thanks{ORCID \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}.}}
+\date{December 9, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(G\) have \(n\) vertices, maximum degree \(\Delta\), and clique number
+\(\omega\). For each \(c>0\), we prove that \(\Delta\ge cn\) and
+\(\omega\le\beta(c)n\) imply
+\(\chi(G)\le\lceil(\Delta+1+\omega)/2\rceil\) for all sufficiently large \(n\).
+More precisely, for fixed \(r\ge3\), the color classes can have size at most
+\(r\) whenever \((\Delta+1)/n\) exceeds \(2/r\) by a fixed margin and the
+clique fraction is sufficiently small. A tight pattern in a fractional
+clique cover identifies parts that require nearly the entire palette.
+Changing partners in complementary matchings lets all these parts use the
+same integer palette. In a host on \(rK\) vertices with a linear set of
+universal vertices this gives a clique-factor threshold sharp to one unit
+of minimum degree. We also give an all-orders neighborhood condition and
+explicit large-clique ranges below \(\Delta+1+\omega=n\).
+\end{abstract}
+\noindent\textit{2020 Mathematics Subject Classification.} 05C15 (primary), 05C70, 05C35 (secondary).
+
+\section{Degree, clique number, and the size of a color class}
+For a nonempty finite simple graph \(G\), write \(n=|V(G)|\),
+\(p=\Delta(G)+1\), \(w=\omega(G)\), and \(K=\ceil{(p+w)/2}\).
+Reed conjectured that \(\chi(G)\le K\) for every \(G\)~\cite{reed}.
+Our companion preprint establishes this bound for arbitrary clique number
+when \(\Delta\ge 2n/3+100n^{5/6}\)~\cite{pw}. At every fixed positive
+degree density, padding the complement and applying the clique-factor
+theorem of Knierim and Su gives \(\chi(G)\le p/2+\varepsilon n\) for
+sufficiently small linear clique number~\cite{ks,pw}. For fixed
+\(r\ge4\), their factor theorem requires minimum degree
+\((1-2/r+\mu)N\) in a host of order \(N\), with a fixed \(\mu>0\).
+At the exact palette the surplus over \((1-2/r)N\) may be just \(w\),
+and several disjoint induced subgraphs may need the entire palette.
+
+Write \(\chi_{\le r}(G)\) for the least number of independent sets of size
+at most \(r\) in a partition of \(V(G)\). A \(K_r\)-factor is a partition
+into \(r\)-cliques.
+\begin{theorem}[Positive degree density with bounded color classes]\label{th:main}
+Fix \(r\ge3\) and \(0<\xi<1-2/r\), with \(r\) an integer. There exist
+\(\beta>0\) and \(n_0\), depending only on \(r,\xi\), such that
+\[
+ n\ge n_0,\qquad p\ge(2/r+\xi)n,\qquad w\le\beta n
+ \quad\Longrightarrow\quad \chi_{\le r}(G)\le K .
+\]
+The complement, enlarged to \(rK\) vertices by adjoining universal
+vertices, has a \(K_r\)-factor. Both conclusions also hold for any
+integer budget \(\Delta(G)+1\le p\le n\), with \(K=\ceil{(p+w)/2}\).
+\end{theorem}
+For \(0<c<1\), take any integer \(r>2/c\), \(r\ge3\), and choose
+\(0<\xi<c-2/r\). This gives the assertion for \(\Delta\ge cn\) in the
+abstract. The condition \(\Delta\ge cn\) is empty for \(c\ge1\).
+In particular four vertices per color suffice above half the order, and
+five suffice above two fifths, in each case with a fixed margin.
+The range for arbitrary clique number in~\cite{pw} is a separate result.
+
+The integer bound can be attained even when \(w=o(n)\). Let \(J\) be an
+even-order regular triangle-free graph whose degree and independence
+number both equal \(a\), and suppose \(J\) has a perfect matching.
+In its complement, \(p=n-a\) and \(w=a\). Each color covers at most two
+vertices, and the matching attains \(K=n/2\). Section~\ref{sec:limits}
+constructs such examples with arbitrarily small \(a/n\) from Brandt's
+graphs~\cite{brandt}.
+
+Our finite extension result permits a prescribed coloring on part of a
+graph. The sizes of classes within the individual blocks control the
+number of labels a crossing edge can rule out.
+\begin{theorem}[Extension with a shared palette]\label{th:shared}
+Let \(G[S]\) have a prescribed proper coloring with \(K_S\) labels.
+Partition the rest of \(G\) into blocks. Suppose each block has a proper
+partition into at most \(k\) classes of size at most \(a\), and every
+vertex of the block has at most \(b\) neighbors outside it. Then the
+prescribed coloring extends using at most \(\max\{K_S,k+ab\}\) labels.
+\end{theorem}
+Section~\ref{sec:blocks} uses the extension with the neighborhood theorem
+of Hurley, de Joannis de Verclos and Kang~\cite{hjk}. It also gives
+conditions under which the blocks can jointly use exactly \(K\) labels.
+
+For the large-clique result put \(P=\lim p/n\), \(W=\lim w/n\) along a
+sequence of increasing orders. Rabern's high-chromatic-number
+theorem~\cite{rabern} gives the Reed bound whenever
+\(K\ge\lceil n/2\rceil\). In particular the finite inequality \(p+w\ge n\)
+suffices. The following bands extend below its limiting line.
+\begin{theorem}[Large-clique bands]\label{th:bands}
+For \(1\le j\le9\) put \(t=j/(3j-1)\) and \(z=(j+1)/(3j+2)\).
+If for some such \(j\)
+\[
+ (2-3z)P+3(1-z)W>2(1-z),\qquad 3tP+(3t-1)W>2t ,
+ \tag{B}\label{eq:bands}
+\]
+then \(\chi(G)\le K\) eventually. Equivalently, a fixed positive slack in
+both normalized inequalities suffices for all sufficiently large orders.
+\end{theorem}
+At \(W=1-P\) the two slacks are \(1-z-P\) and \(P-(1-t)\).
+Each open interval \(1-t<P<1-z\) thus supports an open band below
+that line. The first starts at \(1/2\), the last ends at \(19/29\),
+and the width goes to zero at their common endpoints. For example,
+\((P,W)=(0.55,0.44)\) and \((0.61,0.385)\) lie in the first and second
+bands, respectively.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\begin{scope}[x=5.65cm,y=3.8cm]
+ \fill[ink!5] (0,0)--(1,0)--(1,1)--cycle;
+ \fill[ink!17] (2/3,0)--(1,0)--(1,1)--(2/3,2/3)--cycle;
+ \fill[umber!28] (.5,.5)--(1,1)--(1,0)--cycle;
+ \fill[teal!40] (.25,0) rectangle (1,.065);
+ \draw[ink!45] (0,0)--(1,1);
+ \draw[ink,densely dashed] (2/3,0)--(2/3,2/3);
+ \draw[umber,thick] (.5,.5)--(1,0);
+ \foreach \j in {1,...,9}{
+  \pgfmathsetmacro{\tval}{\j/(3*\j-1)}
+  \pgfmathsetmacro{\zval}{(\j+1)/(3*\j+2)}
+  \pgfmathsetmacro{\heightval}{(\tval-\zval)/(2+3*(\tval-\zval))}
+  \pgfmathsetmacro{\apex}{1-\tval+(3*\tval-1)*\heightval}
+  \fill[teal] ({1-\tval},\tval)--(\apex,{1-\apex-\heightval})--({1-\zval},\zval)--cycle;}
+ \draw[->,ink] (0,0)--(1.07,0) node[right] {\(P\)};
+ \draw[->,ink] (0,0)--(0,1.1) node[above] {\(W\)};
+ \node[below left] at (0,0) {\(0\)};
+ \node[below] at (.25,0) {\(\frac2r+\xi\)};
+ \node[below] at (2/3,0) {\(\frac23\)};
+ \node[below] at (1,0) {\(1\)};
+ \node[left,teal] at (0,.065) {\(\beta\)};
+ \node[ink,font=\scriptsize,align=center] at (.79,.11) {Peng--Wu};
+ \node[umber,font=\scriptsize] at (.80,.49) {Rabern};
+ \node[anchor=west,ink,font=\bfseries\small] at (0,1.25) {Degree and clique densities};
+\end{scope}
+\newcommand{\detailbands}[2]{%
+ \foreach \j in {#1}{
+  \pgfmathsetmacro{\tval}{\j/(3*\j-1)}
+  \pgfmathsetmacro{\zval}{(\j+1)/(3*\j+2)}
+  \pgfmathsetmacro{\peak}{(\tval-\zval)/(2+3*(\tval-\zval))}
+  \pgfmathsetmacro{\apex}{1-\tval-(#2)+(3*\tval-1)*\peak}
+  \filldraw[fill=teal!35,draw=teal,line width=.45pt]
+   ({1-\tval-(#2)},0)--(\apex,\peak)--({1-\zval-(#2)},0)--cycle;
+  \node[above,teal,font=\scriptsize,inner sep=1.2pt] at (\apex,\peak) {\(\j\)};}}
+\node[anchor=west,ink,font=\bfseries\small] at (7.55cm,4.75cm) {Depth below \(W=1-P\)};
+\begin{scope}[shift={(7.55cm,2.55cm)},x=35cm,y=36cm]
+ \detailbands{1,2,3}{1/2}
+ \draw[->,ink] (0,0)--(.151,0) node[right] {\(P\)};
+ \draw[->,ink] (0,0)--(0,.050);
+ \foreach \xx/\lab in {0/{.50},.10/{.60},.13636/{7/11}}
+  {\draw[ink] (\xx,0)--++(0,-.0014) node[below,font=\scriptsize] {\(\lab\)};}
+ \foreach \yy in {.02,.04}{\draw[ink] (0,\yy)--++(-.0016,0) node[left,font=\scriptsize] {\(\yy\)};}
+\end{scope}
+\begin{scope}[shift={(7.55cm,0cm)},x=246cm,y=380cm]
+ \detailbands{4,5,6,7,8,9}{7/11}
+ \draw[->,ink] (0,0)--(.0215,0) node[right] {\(P\)};
+ \draw[->,ink] (0,0)--(0,.0046);
+ \foreach \xx/\lab in {0/{7/11},.013636/{.65},.018809/{19/29}}
+  {\draw[ink] (\xx,0)--++(0,-.00014) node[below,font=\scriptsize] {\(\lab\)};}
+ \foreach \yy in {.002,.004}{\draw[ink] (0,\yy)--++(-.00023,0) node[left,font=\scriptsize] {\(\yy\)};}
+\end{scope}
+\end{tikzpicture}
+\caption{Left, the feasible triangle \(W\le P\). The light teal strip
+illustrates Theorem~\ref{th:main} for one choice of \(r,\xi\). Its height
+is schematic. The dashed line is the limiting boundary of the companion
+result, which needs a degree surplus. Right, the vertical coordinate is
+\(1-P-W\) and the numbers are the indices \(j\) in~\eqref{eq:bands}.
+The two plots meet at \(P=7/11\). The lower one uses enlarged scales
+on both axes to display the last six open bands.}
+\label{fig:regions}
+\end{figure}
+
+\section{A fractional cover of the regularity partition}\label{sec:lp}
+We work in the complement. A regular pair of positive density supports
+one vertex in each cell. To choose an edge in each of two cells we also
+need a common neighborhood of the first edge, which is guaranteed at
+density greater than \(1/2\) by a fixed margin. This accounts for the two
+kinds of links below. The use of one or two copies of a cell follows the
+reduced multigraph for clique tilings in~\cite{ks}.
+
+Take \(k\) cells and a symmetric matrix \(q\) with \(q_{ii}=1\).
+For distinct \(i,j\), let \(q_{ij}=0,1/2,1\) for a strong, weak, or
+absent link, respectively. Strong and weak links are called positive.
+A pattern \(b\in\{0,1,2\}^k\) is admissible if \(1\le |b|=\sum b_i\le r\),
+all occupied cells are pairwise positively linked, and all doubled cells
+are pairwise strongly linked. Denote the family by \(\mathcal B\).
+We cover each cell with unit demand. Scaling the dual variables by two gives
+\[
+\begin{aligned}
+ \min\ &\sum_{b\in\mathcal B}\lambda_b
+ &\quad &\sum_b b_i\lambda_b\ge1\quad (i\le k),\quad \lambda_b\ge0,\\
+ \max\ &\tfrac12\sum_{i=1}^k x_i
+ && b\cdot x\le2\quad(b\in\mathcal B),\quad x_i\ge0 .
+\end{aligned} \tag{LP}\label{eq:lp}
+\]
+The double in a single cell implies \(x_i\le1\). A pattern of weight
+\(b\cdot x=2\) is \emph{tight}. With cell demands \(m_i>0\) the covering
+constraints have right sides \(m_i\), and the dual objective becomes
+\(\tfrac12\sum_i m_i x_i\). The normalized averaging weights are then
+\(\mu_i=m_i/\sum_j m_j\).
+
+\begin{lemma}[A shorter tight pattern]\label{lem:short}
+Let \(x\) be an optimal dual vector with \(\bar x=k^{-1}\sum_i x_i>2/r\).
+Some tight pattern has length less than \(r\). For every template,
+\[
+ \bar x\le\max\left\{2/r,\ \max_i k^{-1}\sum_j q_{ij}\right\}.
+\]
+The same statements hold for weighted demands with
+\(\bar x=\sum_i\mu_ix_i\) and row means \(\sum_j\mu_jq_{ij}\).
+\end{lemma}
+\begin{proof}
+If all shorter patterns have slack, choose \(0<u<2/r\) so small that
+\(b\cdot x+(r-|b|)u\le2\) for every admissible pattern and the empty
+one. Set \(y_i=(x_i-u)_+/(1-ru/2)\). For each pattern keep just the
+copies in cells with \(x_i>u\). Applying the inequality to this subpattern
+gives \(b\cdot y\le2\). But
+\(\bar y\ge(\bar x-u)/(1-ru/2)>\bar x\), contrary to optimality.
+
+Take a shorter tight pattern \(b\). For each target \(j\), erase every
+copy absent to \(j\), including copies of \(j\) itself. At each weakly
+linked double erase one copy. The weight \(D_j\) erased is at most
+\(B_j=\sum_i b_i x_i q_{ij}\). If there was an absent link, insert two
+copies of \(j\). This gives an admissible pattern of length at most
+\(|b|+1\), so \(2x_j\le D_j\). Otherwise append a single \(j\) to the
+original pattern, giving \(x_j=0\). Thus \(2x_j\le B_j\) in both cases.
+Averaging in \(j\) and using \(b\cdot x=2\) proves the bound. Both
+averages in this proof allow any fixed weights \(\mu_j\) summing to one.
+\end{proof}
+
+For cap five and \(2/5<P\le1/2\), give three regions masses
+\(P,P,1-2P\) and weights \(1/2,1/2,0\), with absent links inside
+regions and strong links between them (omit a region of zero mass).
+A pattern uses at most two vertices per region, so these weights are
+feasible and their mean attains the largest row mean \(P\) in
+Lemma~\ref{lem:short}. A tight four-copy pattern doubling one cell in
+each positive-weight region exposes both pieces even though the maximum
+dual weight is only \(1/2\).
+
+\begin{lemma}[Structure at equality]\label{lem:structure}
+Fix \(r\ge3\). In a sequence with \(k\to\infty\), suppose the row means
+are at most \(P+o(1)\) uniformly and the optimal dual mean tends to
+\(P>2/r\). Along a subsequence there are \((P+o(1))k\) cells with every
+link between distinct members absent.
+\end{lemma}
+\begin{proof}
+Fix optimal weights at every order. A type records the multiplicities
+and the links between occupied cells, up to permutation. There are
+finitely many types. Pass to a subsequence on which the maximum weight
+of each type converges, assigning value \(-1\) when the type is missing.
+Among types of limiting weight two, minimize first their length \(s\)
+and then their number \(e\) of weak links joining a singleton to a
+double. Lemma~\ref{lem:short} gives \(s<r\). Let \(b\) attain the maximum
+for the chosen type, so that \(b\cdot x=2-o(1)\). Every occupied cell
+has weight at least some fixed \(d_0>0\) eventually. Otherwise deleting
+one copy along a subsequence yields a shorter type of limiting weight
+two. Finiteness likewise gives a fixed gap for all types of length
+less than \(s\), or length \(s\) with fewer than \(e\) such links.
+
+Use \(B_j,D_j\) from the previous proof. We have \(2x_j\le B_j+o(1)\)
+uniformly. The mean of \(B_j\) is at most \((P+o(1))b\cdot x\), whereas
+the mean of \(2x_j\) tends to \(2P\). Hence every occupied row has mean
+\(P+o(1)\), using its positive lower weight bound. Moreover the mean
+absolute difference \(|B_j-2x_j|\) tends to zero. Discard the cells of
+\(b\) and the \(o(k)\) indices where that difference exceeds a vanishing
+threshold, for instance the square root of its mean plus \(1/k\).
+Call the remaining indices typical.
+
+A typical \(j\) positively linked to every occupied cell has \(x_j=o(1)\)
+by appending it. Then \(B_j=o(1)\), forcing all its links to be strong.
+If \(j\) has an absent link, the erasure and insertion of two copies
+of \(j\) gives \(2x_j\le D_j+o(1)\le B_j+o(1)=2x_j+o(1)\). The new
+pattern has weight \(2-o(1)\). A weak link to a singleton would charge
+at least \(d_0/2\) without erasing any weight there. Thus none occurs.
+At most two copies were erased, by the minimality of \(s\).
+
+Suppose \(b\) has a singleton. Each singleton must have a weak link
+to a double, for otherwise it can itself be doubled at length \(s+1\),
+gaining at least \(d_0\). Form the bipartite graph of these weak
+singleton--double links, and choose an incident double \(u\). A typical
+cell absent to \(u\) would erase both its copies. Its other links would
+be strong, since any other absence or weak link to a double requires
+another erasure. Replacing \(u\) by the new double would reduce \(e\).
+Consequently only \(o(k)\) cells are absent to \(u\), and its row mean
+forces \((2P+o(1))k\) typical weak neighbors.
+
+Each such \(j\) has some absent link and erases exactly one copy of \(u\)
+and an absent singleton \(v\). All its remaining links are strong.
+Write \(d_u,d_v\) for the degrees in the bipartite graph, and \(a_{uv}\)
+for the indicator of \(uv\). After replacement \(u\) is single, \(v\)
+is gone, and \(j\) is double. The old links at \(u,v\) disappear and
+\(uj\) is the only new weak singleton--double link. Their new count is
+\[
+                    e-d_u-d_v+a_{uv}+1 .
+\]
+Both degrees are positive. Minimality of \(e\) forces
+\(d_u=d_v=a_{uv}=1\). In particular \(v\) is determined by \(u\), so
+every typical weak neighbor of \(u\) is absent to the \emph{same} \(v\).
+The row bound at \(v\) permits at most \((P+o(1))k\) absences. This
+contradicts \(P>0\).
+
+Thus \(b\) consists entirely of doubles. A typical \(j\) with an
+absent link erases one entire double and is strong to all the others.
+Fix a double \(u\) and let \(I\) be its typical absent neighbors. Its
+row mean gives \(|I|=(P+o(1))k\), and \(2x_j=B_j+o(1)=2x_u+o(1)\)
+on \(I\). If distinct \(j,j'\in I\) were positively linked, replace
+\(u\)'s two copies by two of \(j\) and one of \(j'\). The resulting
+pattern has length \(s+1\le r\) and gains \(x_u-o(1)\), violating
+dual feasibility.
+\end{proof}
+
+\begin{lemma}[A sparse induced set in the complement]\label{lem:regular}
+Fix \(r\ge3\). Consider graphs of orders \(m\to\infty\) with
+\(\omega(G)=o(m)\), integer degree budgets \(p\ge\Delta(G)+1\),
+and \(p/m\to P>2/r\). If \(\capchi(G)\ge p/2-o(m)\), then on a
+subsequence there is a set \(A\) of size \(p+o(m)\) with
+\(e(\co G[A])=o(m^2)\).
+\end{lemma}
+\begin{proof}
+Put \(H=\co G\). A pair of equal cells of size \(a\) is
+\(\epsilon\)-regular if restricting each side to at least \(\epsilon a\)
+vertices changes its edge density by at most \(\epsilon\).
+The equitable regularity lemma~\cite{adlry} gives, for any fixed
+\(\epsilon>0,k_*\), an exceptional set of size at most \(\epsilon m\)
+and \(k_*\le k_0\le T(\epsilon,k_*)\) equal cells, with at most
+\(\epsilon k_0^2\) irregular pairs, for all sufficiently large \(m\).
+Delete also cells incident with more than \(\sqrt\epsilon k_0\)
+irregular pairs. At most \(2\sqrt\epsilon k_0\) cells are lost.
+
+Take a sequence \(\rho\downarrow0\), with
+\(\epsilon=\rho^{4r+10}\) and \(k_*=\lceil1/\rho\rceil\). At each
+fixed choice the bound \(T\) is finite and \(\omega(G)/m\to0\).
+Choose successive graph orders so large that the \(k\) surviving cells
+of common size \(a\) satisfy
+\[
+ ka=(1-o(1))m,\qquad k\to\infty,\qquad k=o(m),\qquad
+ \omega(G)=o(\epsilon a).
+\]
+In \(H\) make a regular pair strong if its density exceeds \(1/2+\rho\),
+and weak if its density lies in \([\rho,1/2+\rho]\). All remaining
+pairs are absent. For a regular pair \(q_{ij}\) is bounded by its
+nonedge fraction plus \(\rho\). Averaging nonedge counts from a cell
+to all surviving cells costs at most \(p/(ka)\), since each vertex has
+at most \(p-1\) nonneighbors in \(H\). The diagonal costs \(1/k\)
+and the irregular fraction in a surviving row is \(O(\sqrt\epsilon)\).
+Thus every row mean is at most \(P+o(1)\), uniformly.
+
+Every admissible pattern can be embedded as a clique in unused subsets
+of size at least \(\rho a\) of its cells. Choose its singletons first.
+Towards a remaining candidate set \(Y\) of size at least \(\epsilon a\),
+all but at most \(\epsilon a\) vertices of a regularly linked cell have
+at least \((d-\epsilon)|Y|\) neighbors in \(Y\), where \(d\) is the
+pair density. This follows by using the atypical vertices themselves
+as the other test subset. Avoid the atypical sets for all remaining
+targets. When processing a double, take an edge among its typical
+candidates, possible when more than \(\alpha(H)=\omega(G)\) remain.
+Every later cell is now a double, strongly linked to this one. The two
+endpoints have at least \(2(\rho-\epsilon)|Y|\) common neighbors in
+each later target. At each restriction the retained fraction is at
+least \(\rho/2\). Throughout, \(\rho a(\rho/2)^r\) exceeds
+\(\omega(G)+r\epsilon a\) eventually. This proves the embedding claim.
+
+The cover in~\eqref{eq:lp} has an optimum in which all demands are
+met with equality. Remove surplus at one cell by moving mass from a
+pattern to the subpattern with one fewer copy there, dropping the
+empty subpattern. Other cell loads are unchanged and cost cannot
+increase. Do this for each cell. A basic optimum of the equality system
+has at most \(k\) positive entries. For each such \(b\), greedily embed
+\(\lfloor(1-\rho)a\lambda_b\rfloor\) copies. No cell loses more than
+\((1-\rho)a\) vertices. The floor errors leave at most \(rk\) additional
+vertices, and all unused vertices receive singleton colors. By finite
+linear programming duality,
+\[
+ \capchi(G)\le \tfrac12 ka\,\bar x+o(m).
+\]
+The hypothesis and Lemma~\ref{lem:short} force \(\bar x\to P\). If
+\(P>1\) this is already impossible. Otherwise Lemma~\ref{lem:structure}
+supplies a family of cells of total size \(p+o(m)\). Edges within its
+union come from individual cells, irregular pairs, or regular pairs of
+density below \(\rho\). These contribute \(O(ka^2+\epsilon k_0^2a^2+
+\rho m^2)=o(m^2)\) in total.
+\end{proof}
+
+\section{Packing pairs and repairing a split matching}\label{sec:pairs}
+A set of size close to \(p\) with few complementary edges may have to
+use the final color. A covering argument with \(o(n)\) uncovered
+vertices would still lose that color. The next two finite statements
+supply the exact count and the freedom to choose partners.
+
+\begin{lemma}[Packing in classes of size at most three]\label{lem:three}
+Let \(p\ge\Delta(G)+1,\ w\ge\omega(G)\) be integers and
+\(K=\ceil{(p+w)/2}\). If \(a\ge0\) is integral and
+\(K\ge4a+3w+3\), every induced subgraph on at most \(p+a\) vertices
+has a \(K\)-coloring with class size at most three. Along a sequence
+with \(p=\Theta(n)\) and \(w=o(n)\), on a set of size \(p+o(n)\)
+one can choose such a coloring with all but \(o(n)\) vertices in pairs.
+\end{lemma}
+\begin{proof}
+In a vertex-minimal induced counterexample \(C\), let \(m=|C|\),
+\(H=\co C\), and \(h=m-2K\). Pack a maximum number \(t\) of disjoint
+triangles in \(H\) and let \(J\) be the triangle-free remainder. A maximum
+matching of \(J\) exposes \(u\le w\) vertices, since the exposed set is
+independent. Triangles, matched edges and singletons use
+\((m-t+u)/2\ge K+1\) classes. Hence \(t\le h+u-2\le a-2\).
+After any deletion a legal coloring with \(K\) labels has at most \(t\)
+full classes. Failure to extend forces each vertex of \(C\) to see at
+least \(K-t\) classes. Consequently
+\[
+ \Delta(H)\le m-1-K+t,\qquad \delta(H)\ge m-p\ge h+w.
+\]
+
+By the Tutte--Berge formula~\cite{west}, there is \(S\subseteq V(J)\)
+such that \(J-S\) has \(|S|+u\) odd components. Representatives of
+different components are independent, so \(|S|+u\le w\). Write
+\(X=V(J)\setminus S\). The neighbors of \(x\in X\) within \(X\) are
+independent and lie in its component. Include one representative of
+each other odd component. This gives \(d_J(x)\le w-u+1\), and hence
+\(x\) has at least \(h+u-1\ge t+1\) neighbors in the packed triangles.
+
+At most one vertex of each triangle has more than \(w+2\) neighbors
+in \(X\). Otherwise choose an edge among the first vertex's neighbors,
+delete its two endpoints from the second neighborhood, and choose
+another edge there. The two new disjoint triangles replace one.
+Writing \(D=\Delta(H)\), the cut from the triangles to \(X\) has at most
+\(t(D+2w+4)\) edges. But \(|X|\ge m-3t-w\) gives
+\[
+ |X|-(D+2w+4)\ge K-4t-3w-3\ge0 .
+\]
+In particular \(|X|>0\). The lower bound \((t+1)|X|\) contradicts the
+upper bound, including when \(t=0\).
+
+For the last assertion take \(a=\max\{0,|U|-p\}=o(n)\) on the set \(U\).
+Put \(b=\max\{0,|U|+w-2K\}=o(n)\). If the coloring has more than \(b\)
+triples, keep exactly \(b\) and take a maximal complementary matching
+on the rest. At most \(w\) vertices remain unmatched and the total
+number of classes is at most \((|U|-b+w)/2\le K\). With \(t'\le b\)
+triples, pad to \(K\) classes using empty ones. The number of
+singletons plus twice the number of empty classes is
+\(2K-|U|+t'=o(n)\), as required.
+\end{proof}
+
+\begin{lemma}[Repair of split pairs]\label{lem:repair}
+Let \(R,B\) be graphs on the same \(m\ge1\) indices. If no nonempty
+subset has a perfect matching in both induced graphs, then
+\(\alpha(R)+\alpha(B)\ge m+1\).
+\end{lemma}
+\begin{proof}
+Place \(R\) and \(B\) in separate layers, joined by the matching of
+corresponding copies. This matching is unique. Indeed, in any other
+perfect matching the unused interlayer edges identify the same
+nonempty indices matched internally on both sides. Conversely any
+such pair of internal matchings extends across the unused indices.
+
+Induct on \(m\). A disconnected layered graph splits the indices into
+smaller groups with both independence numbers additive. In the connected
+case Kotzig's bridge theorem~\cite[Theorem~1]{szeider} gives a bridge
+in the unique matching. Delete that edge, of index \(i\), and let \(A,D\)
+be the other indices on its red and blue sides, respectively. Every
+other matched pair stays together. There are no edges between \(A,D\)
+in either layer, no blue edge from \(i\) to \(A\), and no red edge from
+\(i\) to \(D\). If both sides contain indices, induction gives a sum
+at least \(|A|+1+|D|+1=m+1\). If only \(A\) is nonempty, add \(i\) to
+a largest blue independent set on \(A\). If only \(D\) is nonempty,
+use red. With both empty the sum is two.
+\end{proof}
+In particular let \(u_iv_i\) be \(m\ge2w\) disjoint edges in \(H\),
+where \(\alpha(H)\le w\). The graphs on the \(u\)-endpoints and
+\(v\)-endpoints both have independence number at most \(w\). Thus some
+nonempty collection of pairs can be replaced by pairs entirely within
+the two respective endpoint sets. The vertices and number of pairs
+are preserved.
+
+\section{Alignment at the integer palette}\label{sec:align}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+If the claimed constants do not exist, take a countersequence with
+\(n\to\infty\), \(w=o(n)\), and \(p\ge(2/r+\xi)n\). This follows by
+testing successively \(\beta=1/i\) and increasing lower order bounds.
+Retain the original budgets \(p,w,K\) on every induced subgraph.
+
+\smallskip\noindent\emph{Extracting the parts.}
+After removing disjoint sets \(A_1,\ldots,A_h\) of size \(p+o(n)\),
+each with \(o(n^2)\) complementary edges, denote the remaining order
+by \(m\) and put \(b=r-2h\). Then
+\[
+ bp-2m=rp-2n+o(n)\ge r\xi n+o(n). \tag{C}\label{eq:capacity}
+\]
+Stop if on a subsequence the remaining vertices can be colored with
+class size at most \(b\) and at most \(K-\kappa n\) labels for some
+fixed \(\kappa>0\). This holds for \(m=o(n)\) by singletons. It holds
+for \(b=1\) by~\eqref{eq:capacity}, and for \(b=2\) since a maximal
+complementary matching and its exposed vertices use at most
+\((m+w)/2\) labels. Otherwise pass to a subsequence on which
+\(m=\Theta(n)\) and \(p/m\) converges. In the absence of a linear
+saving, \(\chi_{\le b}\ge p/2-o(n)\), and~\eqref{eq:capacity} gives
+\(\lim p/m>2/b\). Lemma~\ref{lem:regular} with cap \(b\) extracts
+another set. There are at most \(\lfloor(r-1)/2\rfloor\) extractions.
+For \(h=0\) the stopping coloring suffices.
+
+\smallskip\noindent\emph{Controlling the cut at individual vertices.}
+For \(\gamma=1/(100r^2)\), set
+\[
+ D_i=\{v:d_G(v,A_i)>(1-\gamma)p\},\qquad
+ R=V(G)\setminus\bigcup_{i=1}^hD_i .
+\]
+The \(D_i\) are disjoint, since the \(A_i\) are disjoint and the
+degree budget is \(p-1\). Summing degrees gives
+\[
+ e_G(A_i,V\setminus A_i)
+ \le |A_i|(p-|A_i|)+2e(\co G[A_i])=o(n^2).
+\]
+All but \(o(n)\) vertices of \(A_i\) pass the defining threshold,
+by the internal nonedge count, and only \(o(n)\) outside vertices
+can pass it. Thus \(|A_i\triangle D_i|=o(n)\), the cut of \(D_i\)
+has \(o(n^2)\) edges, and members have at most \((\gamma+o(1))p\)
+neighbors outside \(D_i\). Each outsider has at least
+\(\gamma p-o(n)\) nonneighbors in \(D_i\).
+Restrict the stopping coloring to its vertices in \(R\) and give
+each new vertex a singleton. At least \(\kappa n/2\) labels are
+still spare.
+
+\smallskip\noindent\emph{Reserving a label across all parts.}
+Let \(X\subseteq R\) consist of the vertices having more than
+\(\gamma p\) neighbors in \(\bigcup_iD_i\). The cut bound gives
+\(|X|=o(n)\). Give each \(x\in X\) a distinct label. Inside each
+\(D_i\) use Lemma~\ref{lem:three} to obtain \(K\) rows (possibly
+empty), almost all pairs. For each \(x\), in all parts in succession,
+reserve a pair on its label. We maintain independence of all vertices
+on that label and require every reserved partner to have degree at
+most \(\eta p\) outside its own part, where \(\eta=\gamma/(10r)\).
+
+Fix \(x\) and a current part. Start with its at least
+\(\gamma p-o(n)\) nonneighbors of \(x\). Earlier partners of \(x\)
+exclude at most \(2h\eta p\) more vertices. Omit all nonpair rows,
+previously reserved pairs, and both endpoints of every pair with an
+endpoint of exterior degree above \(\eta p\). These omissions cost
+\(o(n)\) vertices, by Lemma~\ref{lem:three}, the bound on \(|X|\),
+and the cut size. The eligible set \(Y\) still has linear size. If
+a free pair lies in \(Y\), reserve it. Otherwise the vertices of \(Y\)
+lie in distinct free pairs, one endpoint of each in \(Y\). There are
+at least \(2w\) of them eventually. Lemma~\ref{lem:repair} applied in
+the complement re-pairs some of them and produces a pair wholly in
+\(Y\). All altered endpoints satisfy the exterior-degree bound, and
+the replacement touches only free pairs. Reserving the new pair
+therefore preserves every preceding reservation and the invariant.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth,
+ pane/.style={draw=ink!30,rounded corners=3pt,fill=ink!3},
+ title/.style={font=\bfseries\small,text=ink}]
+ \draw[pane] (0,.2) rectangle (3.55,3.1);
+ \draw[pane] (4.15,.2) rectangle (8.3,3.1);
+ \draw[pane] (8.9,.2) rectangle (13.45,3.1);
+ \node[title] at (1.78,2.78) {Reserve one label};
+ \node[title] at (6.22,2.78) {Change partners in \(D_i\)};
+ \node[title] at (11.17,2.78) {Align the free labels};
+ \node[draw=umber,circle,inner sep=2pt,text=umber] (x) at (.50,1.48) {\(x\)};
+ \foreach \y/\tagname in {2.22/{D_1},1.53/{D_i},.84/{D_h}}{
+  \draw[draw=teal!55,fill=teal!9,rounded corners=2pt] (1.34,\y-.22) rectangle (3.30,\y+.22);
+  \node[anchor=west] at (1.41,\y) {\(\tagname\)};
+  \draw[teal,line width=1.2pt] (2.66,\y)--(3.01,\y);
+  \fill[teal] (2.66,\y) circle (2pt) (3.01,\y) circle (2pt);
+  \draw[umber!70,dotted] (x)--(1.33,\y);}
+ \node[font=\scriptsize] at (1.78,.40) {one compatible pair per part};
+ \node[teal] at (5.26,2.17) {\(Y\)};
+ \node[ink] at (7.22,2.17) {other ends};
+ \foreach \y in {.92,1.72}{
+  \draw[ink!65,densely dashed] (5.27,\y)--(7.18,\y);}
+ \draw[teal,line width=1.4pt] (5.27,.92)--(5.27,1.72);
+ \draw[umber,line width=1.4pt] (7.18,.92)--(7.18,1.72);
+ \foreach \y in {.92,1.72}{\fill[teal] (5.27,\y) circle (2.4pt);
+  \fill[umber] (7.18,\y) circle (2.4pt);}
+ \node[font=\scriptsize] at (6.22,.43) {dashed old pairs, solid new pairs};
+ \draw[->,ink] (3.61,1.56)--(4.08,1.56);
+ \draw[->,ink] (8.36,1.56)--(8.83,1.56);
+ \node[align=center] at (11.17,2.07) {\(M=K-|X|\) rows per part};
+ \draw[->,teal] (11.17,1.86)--(11.17,1.49);
+ \node at (11.17,1.25) {at most one triple per label};
+ \node[font=\scriptsize,align=center] at (11.17,.68) {match classes of \(R\setminus X\) to labels\\
+ free of reservations and triples};
+\end{tikzpicture}
+\caption{A reserved label for a vertex \(x\in X\) with many neighbors in the
+parts. Dotted lines indicate membership on its label. The eligible ends
+in \(Y\) avoid earlier partners and have exterior degree at most \(\eta p\).
+All pairs in the middle are complementary edges. A repair may use more
+than the two split pairs shown. Only free pairs change.}
+\label{fig:glue}
+\end{figure}
+
+\smallskip\noindent\emph{Two applications of Hall's theorem.}
+On a board with \(M\) columns and at most \(M\) rows, suppose a row
+forbids at most \(d\) columns and a column is forbidden in at most
+\(d'\) rows, where \(d+d'\le M\). Any nonempty set of at most
+\(M-d\) rows sees at least \(M-d\) columns. A larger set sees them
+all. Hall's theorem~\cite{hall} gives an injection of rows into allowed
+columns.
+
+First align the remaining \(M=K-|X|\sim p/2\) rows in each \(D_i\)
+with its free labels, processing the parts in order. Forbid a label
+when the row has a neighbor on it in an earlier part. A triple row
+also forbids labels that already contain a triple. Each row thus
+forbids at most \(3(\gamma+o(1))p+o(n)\) labels, and each label is
+forbidden in at most \(3h(\gamma+o(1))p+o(n)\) rows. Indeed the
+already placed vertices on the label number at most \(3h\), and there
+are only \(o(n)\) triples over all parts. These bounds sum to less
+than \(M\), so Hall's theorem applies even to a part with empty rows.
+
+Finally restrict the stopping coloring to \(R\setminus X\). Match its
+classes to labels that have neither a reservation nor a triple.
+There are \(K-o(n)\) candidates for at most \(K-\kappa n/2\)
+classes. Each class forbids at most \(b\gamma p\) labels. A candidate
+label contains at most \(2h\) vertices and is forbidden in at most
+\(2h(\gamma+o(1))p\) classes. The same board criterion applies.
+The resulting ordinary labels have size at most \(2h+b=r\).
+A triple label or reserved label has size at most \(2h+1\le r\).
+This contradicts the countersequence. Finally \(rK\ge n\) by the
+degree hypothesis. Fill the vacant positions with the new universal
+vertices in the complement to obtain the factor.
+\end{proof}
+
+\begin{corollary}[A factor with a universal set]\label{cor:factor}
+For fixed \(r\ge3\) and \(0<\lambda<1\) there is \(\gamma_0>0\)
+such that the following holds for all sufficiently large \(N=rK\).
+Suppose \(F\) has at least \(\lambda N\) universal vertices,
+\(a=\alpha(F)\le\gamma_0N\), and
+\(\delta(F)\ge N-2K+a\). Then \(F\) has a \(K_r\)-factor.
+For every \(0<\lambda<1-2/r\), replacing the degree bound by
+\(N-2K+a-1\) admits arbitrarily large counterexamples with \(a=o(N)\).
+\end{corollary}
+\begin{proof}
+Remove all universal vertices and complement the remainder to form
+\(G\) of order \(n\le(1-\lambda)N\). The empty case is immediate.
+The closed-degree budget is \(p_0=2K-a\), since a nonuniversal
+vertex has \(N-1-d_F(v)\) neighbors in \(G\). We have \(\omega(G)\le a\).
+If \(n\le p_0\), a maximal complementary matching and singletons
+use at most \((n+a)/2\le K\) colors. Otherwise choose
+\(\gamma_0\le\lambda/(2r)\). Then \(n>p_0\ge N/r\) and
+\[
+ p_0/n\ge(2/r-\gamma_0)/(1-\lambda)\ge 2/r+\lambda/r .
+\]
+Choose also \(r\gamma_0\le\beta(r,\lambda/r)\), where \(\lambda/r<1-2/r\).
+Theorem~\ref{th:main} gives the required classes, since
+\(\lceil(p_0+\omega(G))/2\rceil\le K\). The deleted vertices fill
+the vacant positions in either case.
+
+For sharpness we need an odd-order triangle-free graph \(J\) on
+\(2K+1\) vertices, regular of degree \(a=\alpha(J)=o(K)\).
+The oversized triangle-free part is the obstruction in
+Balogh, Molla and Sharifzadeh~\cite[Example~6.1]{bms}. The equality
+of degree and independence number determines the exact failing integer.
+Here are the parity and independence details of Brandt's regularized
+Mycielski construction~\cite[Section~3]{brandt}. Start with \(C_5\).
+Given a \(d\)-regular triangle-free graph \(B\) of order \(v\) and independence
+number \(d\), replace each position by \(v-d\) old copies and \(d\)
+twin copies. Add \(d^2\) apex vertices. All bags are independent.
+An original edge induces all old--old and old--twin edges across its
+ends. Join every apex vertex to every twin. A triangle avoiding the
+apex would project to a base triangle, and the twins are independent.
+The order is \(v^2+d^2\). The degrees at old, twin and apex vertices
+are, respectively, \(dv,\ d(v-d)+d^2,\ vd\).
+
+For independent old positions \(A\), put
+\(U=V(B)\setminus(A\cup N_B(A))\). Then \(\alpha(B[U])\le d-|A|\). Some vertex has at least
+\(d|U|/v\) neighbors in \(U\) by averaging, and these are independent.
+It follows that \(|N(A)|\ge(v/d-1)|A|\). Without an apex an
+independent set has size at most
+\((v-d)|A|+d(v-|N(A)|)\le vd\). With an apex it has size at most
+\((v-d)d+d^2=vd\). The twins attain equality.
+The step preserves odd order and even degree. The ratio \(z=v/d\)
+becomes \(z+1/z\), whose square exceeds \(z^2+2\). Iteration
+therefore gives the required odd cores. Join one to a clique of
+\(N-2K-1\) universal vertices. The minimum degree is precisely
+\(N-2K+a-1\) and the universal fraction tends to \(1-2/r\).
+Every \(r\)-clique uses at most two core vertices, so \(K\) of them
+cannot cover the core.
+\end{proof}
+
+The density \(2/r\) is forced by capacity for the fixed class cap.
+A star of degree \(\lceil cn\rceil\) with isolates added to order
+\(n\), where \(0<c<2/r\), has \(w=2\) and eventually \(rK<n\).
+Even with \(p/n\to2/r\) from below one can have \(rK<n\), for
+example with \(n=rm,\ p=2m-4\). At exact equality \(p=2n/r\)
+the star needs at least \(n/r=p/2\) colors under the cap, yet a
+set of order \(p+o(n)\) spans quadratically many complementary
+edges. For \(n=rm\) large and \(p=2m\), putting the center with
+\(r-1\) isolates and grouping the other vertices in \(r\)-sets attains
+\(n/r\) colors. Thus the strict margin in Lemma~\ref{lem:regular} is essential.
+The same-cap coloring assertion at the exact endpoint remains open here.
+
+
+\section{All-orders extensions and dense neighborhoods}\label{sec:blocks}
+\begin{proof}[Proof of Theorem~\ref{th:shared}]
+Color \(S\) first. Process the blocks successively, assigning distinct
+labels to the classes of the current block. At a class, previously
+colored exterior neighbors forbid at most \(ab\) labels. At most
+\(k-1\) further labels have already been used in its block. The palette
+has size at least \(k+ab\), so a label remains. Each crossing edge is
+tested when its later end receives a label.
+\end{proof}
+For example, prescribe \(b\) different colors on the independent side
+of \(K_m\vee\co K_b\), \(3\le b\le m\), where \(\vee\) denotes the
+complete join. The extension needs \(m+b\) colors, exceeding \(K\) by
+\(\lfloor(b-1)/2\rfloor\). Thus arbitrary prescriptions can cost linearly
+in the exterior degree even for a single clique block.
+
+\begin{corollary}[Blocks and sparse neighborhoods]\label{cor:mixed}
+Suppose the blocks outside \(S\) have partitions into at most \(K\)
+classes of size at most three, and at most \(b\) exterior neighbors
+at each vertex. Fix \(0<\sigma<1\). If every neighborhood in \(G[S]\)
+spans at most \((1-\sigma)\binom{p-1}{2}\) edges, then, as \(p\to\infty\),
+\[
+ \chi(G)\le\max\{K+3b,\ (1-f(\sigma)+o(1))p\},\qquad
+ f(\sigma)=\sigma/2-\sigma^{3/2}/6 .
+\]
+\end{corollary}
+\begin{proof}
+Take a disjoint star of degree \(p-1\) together with \(G[S]\). Its
+maximum degree is exactly \(p-1\), and its neighborhoods satisfy the
+same sparsity hypothesis. The neighborhood-coloring theorem
+of~\cite{hjk} gives the second entry of the maximum, with arbitrarily
+small fixed additive tolerance in its coefficient for sufficiently
+large \(p\). Restrict to \(S\) and apply Theorem~\ref{th:shared}.
+\end{proof}
+For \(b=o(p)\) the block term is \(K+o(p)\). For instance,
+\(f(3/4)>1/4\) gives \(\chi(G)\le p-(p-w)/4+o(p)\) under this mixed
+hypothesis. The shared-palette statement itself has no large-order
+condition.
+
+\begin{proposition}[Arbitrary blocks and a local criterion]\label{prop:local}
+Let \(L\ge\Delta(G)+1\), \(w\ge\omega(G)\) be integer budgets, and
+\(k=\ceil{(L+w)/2}\).
+\begin{enumerate}
+\item If there is a partition into blocks of order at most \(21L/20\)
+with at most \(k/9\) exterior neighbors per vertex, then \(\chi(G)\le k\).
+For blocks of order at most \(L\), the bound \(k/6\) suffices.
+\item Let \(b_G(v)=\binom{d_G(v)}2-e(G[N_G(v)])\). If \(b_G(v)\le
+L^2/300\) for every \(v\), then \(\chi(G)\le k\).
+\end{enumerate}
+Both statements hold at every order.
+\end{proposition}
+\begin{proof}
+We first show that a block of order at most \(21L/20\) can use \(k\)
+colors in classes of size at most three. Suppose a vertex-minimal
+induced counterexample has order \(m\), complement \(H\), and
+\(z=m-L\le L/20\). Among partitions of \(H\) into triangles, pairs and
+singletons minimize the number \(q\) of classes, then the number \(u\)
+of singletons. If there are \(t_0\) triangles then \(2q=m-t_0+u\).
+The pairs form a maximum matching of the graph left by the triangles.
+An exposed vertex has no neighbor in a triangle, since the singleton
+and triangle could otherwise become two pairs.
+
+Choose a Tutte--Berge set \(S\) in the matching remainder. Of its
+\(|S|+u\) odd components after deletion of \(S\), at most \(|S|\)
+send a matched edge to \(S\). All others expose a vertex. Equality
+forces exactly \(u\) components to expose one vertex each, internally
+matching the rest. If one of these is a singleton, all its neighbors
+in \(H\) lie in \(S\). Then
+\[
+ 2q\le m+u\le m+w-|S|\le m+w-\delta(H)\le L+w,
+\]
+contrary to \(q>k\). Every one of the \(u\) components has order at
+least three and is noncomplete. In an odd clique we could replace its
+singleton and pairs by one triangle and pairs, saving a class. Two
+nonadjacent vertices in each of the \(u\) components thus give
+\(2u\le w\), also true when \(u=0\). Consequently
+\(L+w\le2k<2q\le m+w/2\), so \(w<2z\).
+
+Now use a \emph{maximum number} \(t\) of disjoint triangles in \(H\).
+The counting argument in Lemma~\ref{lem:three} applies before its final
+use of \(K\ge4a+3w+3\). With the present \(k,L\) it gives \(t\le z-2\),
+a set \(X\) each of whose vertices has at least \(t+1\) neighbors in
+the triangles, and the cut upper bound \(t(\Delta(H)+2w+4)\). This time
+\[
+ |X|-(\Delta(H)+2w+4)\ge k-4t-3w-3>k-10z+5\ge5 .
+\]
+This is the same contradiction. Triples can be necessary in this
+order range. Fourteen independent parts of size three, joined completely
+to one another, have \(L=40,w=14,k=27\), and require 28 colors if
+all classes have size at most two.
+
+For the block partition, make each nonempty color class one auxiliary
+vertex. Join classes of different blocks when there is an edge between
+them and pad each block to \(k\) rows by adding isolated auxiliary
+vertices. If \(b\) is the maximum number of exterior neighbors, the
+auxiliary maximum degree \(D\) is at most \(3b\). The case \(D=0\)
+is immediate. For \(D\ge1\), Haxell's strong-coloring theorem
+\cite{hax04} applies to parts of size \(3D-1\). From larger equal
+parts remove an independent transversal while their common size
+exceeds \(3D-1\), using the independent-transversal theorem
+of~\cite[Theorem~2]{hax01} at size at least \(3D>2D\). Give each
+removed transversal a separate color. Thus \(k\ge9b\) suffices to
+use every label once per block. Pull back the coloring. For blocks
+of order at most \(L\), a maximal complementary matching leaves at
+most \(w\) vertices, giving at most \(k\) rows of size at most two
+and \(D\le2b\).
+
+For the local hypothesis, peel off vertices of current degree less
+than \(k\). A coloring extends over them in reverse order. In the
+remaining graph \(J\), each closed neighborhood \(A_v=N_J[v]\) has
+size between \(L/2\) and \(L\). Missing-pair counts only decrease
+under induced restriction and satisfy
+\[
+ \sum_{x\in A_v}|A_v\setminus A_x|=2b_J(v)\le L^2/150 .
+ \tag{N}\label{eq:closed}
+\]
+Keep an edge \(uv\) when \(|A_u\cap A_v|\ge L/3\). A discarded edge
+contributes more than \(L/6\) to the sum at each end. There are at
+most \(L/25\) discarded edges per vertex. Use the components of the
+kept edges as blocks.
+
+In such a component \(B\), choose \(c\) maximizing \(|A_c|\). If
+\(|A_v\cap A_c|\ge L/6\), some \(x\) in that intersection satisfies
+\(|A_c\setminus A_x|, |A_v\setminus A_x|\le L/12\).
+Indeed,~\eqref{eq:closed} excludes at most \(2L/25\) vertices for each
+inequality and \(4/25<1/6\). Either \(x=c\) or \(cx\) is kept, since
+\(|A_c\cap A_x|\ge L/2-L/12>L/3\). Thus \(|A_x|\le|A_c|\), and
+\(|A_c\cup A_v|\le |A_x|+L/6\) proves \(|A_v\setminus A_c|\le L/6\).
+This bound propagates from \(c\) along every kept path. Indeed if it
+holds at \(u\) and \(uv\) is kept, then \(|A_v\cap A_c|\ge L/3-L/6\).
+
+Each \(v\in B\setminus A_c\) now has at least
+\(L/2-L/6-L/25=22L/75\) neighbors in \(A_c\cap B\). For
+\(x\in A_c\cap B\), maximality of \(c\) yields
+\(|A_x\setminus A_c|\le |A_c\setminus A_x|\). Counting the same cut
+from \(A_c\cap B\) and using~\eqref{eq:closed} at \(c\) yields
+\(|B\setminus A_c|(22L/75)\le L^2/150\). Thus
+\(|B|\le45L/44<21L/20\). Every crossing edge was discarded and
+\(9L/25< L/2\le k\), so the block assertion colors \(J\).
+\end{proof}
+
+\section{Large cliques and a finite independence-three bound}\label{sec:large}
+A complementary triangle-free remainder exposes structure at linear
+clique number. Its minimum degree and its independence number can be
+compared with the same Andrásfai graph. The two strict comparisons give
+the two sides of each band in Figure~\ref{fig:regions}.
+
+\begin{proof}[Proof of Theorem~\ref{th:bands}]
+Suppose there is a countersequence. Take a vertex-minimal induced
+subgraph \(C\) with \(\chi(C)>K\), put \(m=|C|,\ H=\co C\), and
+\(a=\alpha(H)\le w\). Among clique partitions of \(H\), maximize the
+excess \(e=\sum_{|Q|\ge3}(|Q|-2)\), then minimize the number \(q\) of
+classes. For \(u\) singleton classes we have \(2q=m-e+u\) and
+\(q\ge K+1\).
+
+We record the singleton estimate of~\cite{pw} with its exchange
+argument. The singletons form a clique \(I\) in \(C\). Each \(x\in I\)
+sees every other class in \(C\), since a missed singleton permits a
+merge and a missed class of size at least two can absorb \(x\) and
+gain excess. At least \(2(q-1)-d_C(x)\ge 2K-p+1\ge a+1\) classes
+contain a unique neighbor of \(x\). Excluding the other singletons
+leaves at least \(a-u+2\) such neighbors, called the ends of \(x\).
+Swapping \(x\) with one of its ends preserves class sizes. The new
+singleton set is still a clique, so every end is adjacent to all of
+\(I\), including its owner. Distinct ends of different owners lie in
+distinct classes by uniqueness. Swapping both shows that they are
+adjacent. An end shared by two owners consequently sees every other
+end. Each owner has a private end, since otherwise its ends and \(I\)
+would form a clique larger than \(a\). One private end per owner,
+all shared ends and \(I\) form a clique. There are at most \(a-2u\)
+shared ends, leaving at least \(u+2\) private ends per owner. Thus
+\(u(u+2)\le m-u\) for \(u>0\), and always \(u\le\sqrt m\).
+
+Delete the classes of size at least three. They contain altogether
+\(\ell\le3e\le3(m-p-w)+O(\sqrt n)\) vertices. The remainder \(J\)
+is triangle-free, since another triangle would gain excess while the
+rest of the remainder could be made singletons. Write \(v=m-\ell\).
+We have \(v\ge3(p+w)-2m-O(\sqrt n)\), so the second inequality
+in~\eqref{eq:bands} gives \(tv-w=\Omega(n)\), using \(m\le n\).
+In particular \(J\) is nonempty. Its minimum degree is at least
+\(m-p-\ell\), and
+\[
+ (m-p-\ell)-zv\ge (2-3z)p+3(1-z)w-2(1-z)m-O(\sqrt n)>0
+\]
+by the first inequality. Jin's theorem~\cite{jin} maps \(J\)
+homomorphically to the \(j\)th Andrásfai graph when
+\(\delta(J)>zv,\ 1\le j\le9\). The case \(j=1\) is the bipartiteness
+theorem of Andrásfai, Erdős and Sós~\cite{aes}. The target is
+triangle-free and \(j\)-regular on \(3j-1\) vertices (one model is
+the circulant with differences congruent to \(1\bmod 3\) in
+\(\{1,\ldots,3j-2\}\)). The inverse image of every open neighborhood
+is independent. Each source vertex belongs to exactly \(j\) such
+inverse images. One therefore has size at least \(tv>w\), contradicting
+\(\alpha(J)\le a\).
+\end{proof}
+
+\begin{proposition}[Independence number three at every order]\label{prop:lyle}
+If \(\alpha(G)\le3\) and \(p\le2n/5\), then \(\chi(G)\le K\).
+\end{proposition}
+\begin{proof}
+Here \(H=\co G\) is \(K_4\)-free with \(d=\delta(H)=n-p\ge3n/5\).
+Add edges on the same vertex set to make it a maximal \(K_4\)-free
+graph \(H'\). By Lyle's Theorem~3~\cite{lyle}, since
+\(\delta(H')>4n/7\), either \(H'\) is the join
+of an independent set and a triangle-free graph, or
+\(\alpha(H')\ge4\delta(H')-2n\). In the latter case
+\(w\ge\alpha(H')\ge4d-2n\ge p\). Since \(w\le p\), greedy coloring
+suffices.
+
+In the join case the two vertex sets still induce an independent set
+\(S\) of size \(s\) and a triangle-free graph \(J\) in the original
+\(H\). For \(J\ne\varnothing\), the independence-two case of Reed's
+bound~\cite{kohl} gives a coloring of \(\co J\) within the global
+palette. Its classes have size at most two. Include empty classes
+to obtain \(K\) labels. We need distinct labels on \(S\), which is
+a clique in \(G\). Each \(x\in S\) forbids at most \(p-s\) labels by
+its degree budget in \(G\). Each \(y\in J\) has \(d_J(y)\le w\)
+because its neighbors are independent in \(H\). Thus it has at least
+\(d-w\) neighbors in \(S\) in \(H\), and an existing label is
+forbidden by at most \(2(s-d+w)\) vertices of \(S\).
+The needed Hall inequality is \(K-(p-s)\ge2(s-d+w)\). It follows
+from \(4d\ge6p\ge p+2s+3w\) and \(2K\ge p+w\). Since \(s\le w\le K\),
+the rectangular board criterion in~\sref{sec:align} applies. If
+\(J\) is empty, \(G\) is a clique. This includes \(5d=3n\) throughout.
+\end{proof}
+
+For comparison, with \(\alpha(G)\le3\) and \(w=o(n)\), the
+\(K_4\)-free Ramsey--Turán bound gives
+\(e(\co G)\le(1/8+o(1))n^2\)~\cite{ehss,flz}. Hence
+\(p\ge(3/4-o(1))n\). The small-clique conclusion for this case
+also appears in~\cite{pw}. Proposition~\ref{prop:lyle} covers a
+finite low-\(p\) range and allows a linear clique.
+
+
+\section{A sharper coefficient and nearly prescribed joins}\label{sec:templates}
+The next two results give a linear saving below \(p/2\) under additional
+hypotheses. In the first, a stronger Ramsey condition on subsets of the
+complement lowers the coefficient of \(p\) from \(1/2\) to \(1/3\).
+In the second, the positions where bags can share colors are known in advance.
+
+\begin{proposition}[A sharp one-third coefficient]\label{prop:third}
+Fix \(0<c<1\) and \(0<\eta<1/2\). Uniformly for \(\Delta\ge cn\)
+and \(w\le n^{1/2-\eta}\), one has \(\chi(G)\le(1/3+o(1))p\).
+For each \(1/3<b<1/2\), the limiting worst-case ratio \(\chi/p\)
+under \(w\le n^b\) is \(1/3\), even with \(\Delta/n\to c\).
+\end{proposition}
+\begin{proof}
+Let \(\alpha_3(F)\) denote the largest order of an induced triangle-free
+subgraph. We use the almost-perfect tiling lemma of Han, Hu, Wang and
+Yang~\cite{hhwy} in its polynomial special case. Fix \(r>3\),
+\(0<b_0<1\) and \(\mu,\delta>0\). A sufficiently large host \(F\) of
+order \(N\) divisible by \(r\), with \(\alpha_3(F)\le N^{b_0}\) and
+\(\delta(F)\ge(1-3/r+\mu)N\), has disjoint \(r\)-cliques leaving at
+most \(\delta N\) vertices. In their function formulation one may
+take \(f(x)=x^{(1+b_0)/2}\), giving the required strict bound on
+\(\alpha_3\).
+
+Given \(\varepsilon>0\), choose \(r\ge6/c\), let
+\(A=1/3+\varepsilon/2,\ q=\lceil Ap\rceil\), and pad the complement
+with universal vertices to \(N=rq\ge n\). The resulting \(F\) has
+\(\delta(F)=N-p\) and \(\alpha(F)=w\). In every triangle-free
+induced subgraph each neighborhood is independent, so its maximum
+degree is at most \(w\). Greedy coloring and \(\alpha(F)=w\) give
+\(\alpha_3(F)\le w(w+1)\le N^{1-\eta}\) eventually. The degree
+surplus over \(1-3/r\), in units of \(N\), is at least
+\(\mu=(3-1/A)/r>0\). Take \(\delta=\varepsilon/[4r(A+1)]\).
+After restriction to the original vertices, use one color per packed
+clique and one per uncovered vertex. Since \(N\le r(A+1)p\), this
+uses at most \(q+\lfloor\varepsilon p/4\rfloor\le
+\lceil(1/3+\varepsilon)p\rceil\) colors for large \(p\).
+
+For the lower bound, the published estimate of Mattheus and
+Verstraete~\cite{mv} supplies \(K_4\)-free graphs \(J\) of orders
+\(s=\Theta(t^3/\log^4 t)\) with \(\alpha(J)<t\), by restriction to
+the desired order. Each neighborhood in \(J\) is triangle-free.
+The same degree and greedy argument gives \(\Delta(J)=O(t^2)=o(s)\).
+Thus \(D=\Delta(\co J)=s-o(s)\), whereas \(\co J\) needs at least
+\(s/3\) colors. Add isolates to \(\co J\) up to order \(n=\lfloor D/c\rfloor\).
+Then \(D\ge cn,\ D/n\to c\), and \(w<t\le n^b\) eventually for each
+\(b>1/3\). Since \(D+1\le s\), the matching lower coefficient follows.
+\end{proof}
+
+\begin{proposition}[Approximation by complete or empty joins]\label{prop:template}
+Fix \(0<\lambda\le1/2\). There exist \(\delta,\beta>0\) and \(n_0\)
+with the following property. Partition \(n\ge n_0\) vertices into
+\(s\ge2\) bags of size at least \(\lambda n\). A connected graph \(T\)
+on the bags prescribes complete joins on its edges and empty joins on
+its nonedges. Allow arbitrary edges inside the bags and at most
+\(\delta n^2\) inter-bag disagreements. If \(w\le\beta n\), then
+\(\chi(G)\le K\). If \(T\) is noncomplete or \(p\le9n/10\), then
+\(\chi(G)\le p/2-\lambda n/32\).
+\end{proposition}
+\begin{proof}
+Put \(\varepsilon=\lambda^2/2000,\ v=\varepsilon^2,\ \delta=v^2\).
+Delete the at most \(2vn\) vertices incident with more than \(vn\)
+disagreements. Let \(n'\) be the remaining order. On surviving bag
+\(i\) write \(n_i,p_i,a_i,c_i\) for its order, closed maximum degree,
+clique number and chromatic number. Then \(n_i\ge\lambda n/2\),
+\(s\le1/\lambda\), and, by counting at a maximum-degree vertex in
+the bag,
+\[
+ p_i+\sum_{j\in N_T(i)} n_j\le p+vn .
+ \tag{T}\label{eq:template}
+\]
+
+Uniformly, \(c_i\le p_i/2+\varepsilon n\) for \(\beta\) small and \(n\)
+large. Indeed if \(p_i\le 2\varepsilon n\), greedy coloring suffices.
+Otherwise \(p_i/n_i>2\varepsilon\). Fix \(r\) with \(2/r<\varepsilon\)
+and use Theorem~\ref{th:main} with margin \(\varepsilon\). Since
+\(n_i\ge\lambda n/2\), choose \(\beta\le\lambda\beta(r,\varepsilon)/2\)
+and \(\beta\le\varepsilon\). Then \(c_i\le\lceil(p_i+a_i)/2\rceil\le
+p_i/2+\varepsilon n\) eventually. Take \(u_i=\max(c_i,\lceil
+\varepsilon n\rceil)\). The internal estimate and a maximal
+complementary matching give
+\[
+ 2u_i\le p_i+4\varepsilon n,\qquad 2u_i\le n_i+a_i .
+\]
+The latter inequality includes the artificial minimum since
+\(2\lceil\varepsilon n\rceil\le n_i\).
+
+Replace position \(i\) in \(T\) by a clique of size \(u_i\) to form
+a palette graph. For a vertex in position \(i\), the sum of its closed
+degree and the largest clique order through it is
+\[
+ z_i=\sum_{j\in N_T[i]}u_j+\sum_{j\in Q}u_j ,
+\]
+where \(Q\) maximizes \(\sum_{j\in Q}u_j\) over cliques of \(T\)
+containing \(i\). Suppose \(T\) is noncomplete. When \(N_T[i]\) is
+not a clique, choose \(x\in N_T(i)\setminus Q\). Then
+\(n_x-u_x\ge(n_x-a_x)/2\ge\lambda n/5\).
+Estimate \(2u_i\) by the first internal bound and \(2u_j\) on
+\(Q\setminus\{i\}\) by the second. Use \(u_j\le n_j\) on the remaining
+positions, keeping the saving at \(x\). By~\eqref{eq:template},
+\[
+ z_i\le p+\bigl(v+4\varepsilon+\beta/\lambda-\lambda/5\bigr)n
+       \le p-\lambda n/8 .
+\]
+When \(N_T[i]\) is a clique it equals \(Q\). It is proper, so
+connectedness gives an edge from some \(\ell\in Q\) to \(x\notin Q\).
+Here \(z_i=2\sum_{j\in Q}u_j\). Apply the first internal estimate
+at \(\ell\) and the second on \(Q\setminus\{\ell\}\).
+Inequality~\eqref{eq:template} at \(\ell\) now saves \(n_x\ge\lambda n/2\),
+giving the same bound.
+
+The local fractional Reed inequality~\cite{ek} bounds the fractional
+chromatic number of the palette graph by \(\max_i z_i/2\).
+Equivalently one can fractionally cover position \(i\) to demand
+\(u_i\) by independent sets of \(T\). Projection gives this demand
+since each color uses at most one vertex in the position. Conversely,
+for each independent set distribute its weight uniformly over the
+choices of one vertex in each of its positions. There are \(s\)
+covering constraints, so a basic optimum has at most \(s\) positive
+variables. Round these up and allocate \(u_i\) distinct labels to
+position \(i\). Adjacent positions get disjoint label sets, at a
+total cost at most \(p/2-\lambda n/16+s\).
+
+If \(T\) is complete and \(p\le9n/10\), choose disjoint palettes.
+By summing~\eqref{eq:template} and using \(n'\ge(1-2v)n\),
+\[
+ 2\sum_i u_i\le p-(s-1)(n'-p)+s(v+4\varepsilon)n\le p-\lambda n/8 .
+\]
+Indeed \(s-1\ge1,\ s\le1/\lambda\), and
+\(1/10-2v-(v+4\varepsilon)/\lambda\ge\lambda/8\) throughout the
+stated range. For complete \(T\) and \(p>9n/10\) the ordinary
+conclusion follows directly from Theorem~\ref{th:main} with \(r=3\),
+\(\xi=1/5\), decreasing \(\beta\) as needed.
+
+In the cases with a saving, inject the \(c_i\) colors of each bag
+uniformly and independently into its assigned palette. Only added
+edges across nonadjacent positions can create conflicts. Each has
+probability at most \(1/\max(u_i,u_j)\le1/(\varepsilon n)\) of being
+monochromatic, by independence and the size of the palette intersection.
+Some choice gives at most \(\delta n/\varepsilon\) conflicts. Give
+one endpoint per conflict and each deleted vertex its own fresh color.
+Since \(s+(2v+\delta/\varepsilon)n\le\lambda n/32\) for large \(n\),
+the claimed saving follows.
+\end{proof}
+
+A finite form of the one-part gluing argument is useful when a nearly
+saturated part is specified. It gives an explicit clique allowance in
+a setting where the constant in Theorem~\ref{th:main} is existential.
+\begin{proposition}[An approximately complete part]\label{prop:onepart}
+Fix \(0<\xi<1/2\). Put \(\tau=\min\{10^{-5},\xi/2000\}\).
+Suppose \(n\) is sufficiently large, \(\Delta\ge(1/2+\xi)n\), and
+\(w\le n/400\). If a set \(A\) satisfies
+\[
+       |A|\ge 2K-\tau n,\qquad e(\co G[A])\le\tau n^2 ,
+\]
+then \(\chi(G)\le K\).
+\end{proposition}
+\begin{proof}
+Put \(B=V(G)\setminus A\), \(E=e_G(A,B)\), and \(b=8E/K\). Since
+\(K\ge n/4\) and \(|A|\ge n/3\), the inequality
+\(E\le |A|(p-|A|)+2\tau n^2\) gives \(E\le3\tau n^2\) and
+\(|A|\le p+6\tau n\). Thus \(|A|\le2K+K/32,\ b\le96\tau n\le K/32\).
+Also
+\(|B|+w+3b\le n-2K+w+289\tau n\le2K\), since
+\(4K-n\ge2\xi n+2w\).
+
+In each side mark the vertices with more than \(K/8\) crossing
+neighbors, giving sets \(E_A,E_B\) of size at most \(b\) each.
+The order of \(A\cup E_B\) is at most \(2K+K/16\). Lemma~\ref{lem:three}
+applies with \(a=\max(0,|A\cup E_B|-p)\le w+1+K/16\), since
+\(w\le K/100\) and \(K\) is large. Reserve the colors of all marked
+vertices. On \(B\setminus E_B\) a maximal complementary matching and
+singletons use at most \((|B|-|E_B|+w)/2\le K-|E_A|-|E_B|\) rows.
+Each row forbids at most \(K/4\) labels and each unreserved label is
+forbidden at at most \(3K/8\) rows. There are at least \(K-2b\) such
+labels. The rectangular Hall criterion completes the coloring.
+\end{proof}
+
+
+\section{Obstructions to local and reduced-graph arguments}\label{sec:limits}
+
+\subsection{How much two vertices must agree}
+Let \(J\) be \(d\)-regular and triangle-free on \(v_0\) vertices with
+\(\alpha(J)=d>0\). Write \(J[I_t]\) for the graph replacing each vertex
+by an independent \(t\)-set and each edge by a complete join, with \(t\)
+even. In \(G=\co{J[I_t]}\), put \(N=v_0t\) and \(D=dt\). Then \(p=N-D\),
+\(w=D\), \(K=N/2\), and each color covers at most two vertices.
+Call a nonedge of \(G\) a compatible pair. Consider any distribution
+on proper partial colorings with \(Q\) labels, even one produced by an
+arbitrary number of rounds. Suppose each compatible pair receives each
+specified common label with probability at most \(C/Q^2\). If the
+expected fraction colored is \(1-\eta\), then
+\begin{equation}\label{eq:pairs}
+                 (1-\eta)N\le Q+\frac{CND}{2Q}.
+\end{equation}
+Indeed, every assignment covers one vertex per used label plus one per
+monochromatic pair. There are \(ND/2\) compatible pairs and \(Q\)
+possible labels for each. The same count on a common good event loses
+at most \(N\) times its failure probability in the expectation.
+
+At \(Q=K\), covering all vertices requires \(C\ge K/D\). This is the
+exact constant. Independently split each bag in \(J[I_t]\) uniformly
+into equal halves and keep edges crossing the two global shores. The
+result is \(D/2\)-regular and bipartite. By repeated application of
+Hall's theorem its edges partition into \(D/2\) perfect matchings.
+Choose one uniformly and label its edges by a uniform permutation of
+the \(K\) colors. Each original edge crosses with probability \(1/2\),
+and then lies in the chosen matching with probability \(2/D\).
+Its probability of receiving any fixed label is \(1/(DK)\), compared
+with the product \(1/K^2\) of the single-vertex marginals.
+
+More generally fix \(0<\zeta\le1/2\), set \(\theta=D/p\), and let
+\(Q/p\to q=1-\zeta(1-\theta)\) along even blow-ups of a fixed base.
+Dividing~\eqref{eq:pairs} by \(N\) gives an upper limit on coverage of
+\[
+                    \frac{q}{1+\theta}+\frac{C\theta}{2q}.
+\]
+For any constant \(C\) independent of the graph, this tends to
+\(1-\zeta\) as \(\theta\downarrow0\). The odd cores constructed in
+Corollary~\ref{cor:factor} give arbitrarily small fixed positive
+\(\theta\). Thus no uniform near-product bound of this form can give
+coverage \(1-o(1)\) at any positive universal Reed saving.
+For \(\zeta>1/2\) the same examples already exceed the proposed
+palette by a linear amount at any fixed \(0<\theta<1\) for which it
+is positive, since \(N-2Q=(2\zeta-1)(1-\theta)p+o(p)\). The obstruction concerns the
+joint color probabilities. Correlated matching choices attain the
+Reed palette on these graphs.
+
+These examples have a simple local profile. The neighbors of a base
+vertex in \(J\) are independent, so deleting them removes exactly
+\(d^2\) edges. The center's own bag has no complementary edge to any
+remaining bag. It follows that for every vertex of \(G\),
+\[
+ b_G(v)=(v_0d/2-d^2)t^2=\tfrac12\theta(1-\theta)p^2 .
+\]
+Taking \(\theta(1-\theta)\le1/150\) gives equality in the coloring bound
+of Proposition~\ref{prop:local} under its local hypothesis. In a single tentative-color
+round, hold a vertex blank and let its neighbors independently propose
+uniform labels from \([K]\). Under any subsequent deletion of conflicts,
+the expected saving from repeated labels in the neighborhood is at
+most \(b_G(v)/K\), by counting initially equal proposals on nonedges.
+This pays a fraction at most \(2\theta/(1+\theta)\) of \(p-K\).
+On the other hand, every individual \(G[N(v)]\) has an integral
+partition using at most \(\lfloor(d(v)+\omega(G[N(v)]))/2\rfloor\)
+pairs and singletons in total, by a maximal complementary matching. Such local partitions leave the joint distribution undetermined.
+
+\subsection{Short incidence cycles and twin neighborhoods}
+For a fixed label \(c\), form the incidence graph with a candidate
+at each vertex and a conflict vertex for each edge, incident with its
+two endpoint candidates. Sample candidates independently at rate \(s\).
+In a clique bag of size \(t\), three sampled candidates form a cycle
+of length six. Conditional on sampling a specified candidate, the
+probability it survives deletion of all candidates lying on such cycles
+is at most
+\[
+ \Pr\{\operatorname{Bin}(t-1,s)\le1\}.
+\]
+This tends to zero when \(st\to\infty\). On \(K_{d,d}\), two sampled
+vertices per shore give a cycle of length eight. For a sampled root
+the analogous survival probability is at most
+\((1-s)^{d-1}+\Pr\{\operatorname{Bin}(d,s)\le1\}\), tending to zero
+when \(sd\to\infty\). Both statements concern deletion of candidates
+on cycles in the sampled incidence graph.
+
+For a distinct failure on \(K_{d,d}\), hold a root blank, activate the
+other vertices independently with probability \(0<\delta\le1\), and
+let each active vertex propose one of \(d\) uniform colors. Reject
+proposals conflicting across an edge. Write \(\lambda(v,c)\) for the
+number of still blank neighbors of \(v\) whose available list contains
+\(c\). With \(s=\delta/d\), the event that another vertex on the root's
+shore proposes \(c\) and no opposite vertex does has probability
+\[
+ (1-s)^d[1-(1-s)^{d-1}]\longrightarrow
+ e^{-\delta}(1-e^{-\delta})>0 .
+\]
+A proposal of \(c\) is then accepted on the root's shore. Every opposite
+vertex loses \(c\), while the root retains it. Thus
+\(\lambda(v,c)=0\) with probability bounded away from zero even for a
+retained root color.
+
+\subsection{Rooted neighborhoods and clique substitutions}
+Let \(C_\ell^a\) join cyclic positions at distance at most \(a\), and
+use \(F[K_t]\) for substitution of a \(t\)-clique at every vertex
+of \(F\). In \(G=C_{3a+2}^{a}[K_t]\), we have
+\[
+ p=(2a+1)t,\quad w=(a+1)t,\quad
+ \chi(G)=\ceil{(3a+2)t/2}=K,\quad b_G(v)=a(a+1)t^2/2 .
+\]
+Indeed, a clique through position zero lies in the interval \([-a,a]\).
+The complementary arc between its extremes has length at least \(a+2\),
+so the extremes differ by at most \(a\). Three independent positions
+would need three gaps of length at least \(a+1\). Successive steps of
+\(a+1\) visit every position since \(\gcd(a+1,3a+2)=1\). Repeating that
+cyclic order through all \(t\) layers gives a spanning complementary
+cycle. Pair consecutive vertices and leave one singleton if necessary.
+The only missing pairs in a neighborhood lie between flanking bags at
+distance greater than \(a\), giving the stated count. At \(a=1\) this is
+\(C_5[K_t]\), with \(p/n=3/5,\ w/n=2/5\) at the common endpoint of
+the first two bands of Theorem~\ref{th:bands}.
+
+For \(\ell\) arbitrarily large and divisible by \(a+1\), every rooted
+closed neighborhood in \(C_\ell^a[K_t]\) is isomorphic to its short-cycle
+counterpart. On \([-a,a]\) all adjacencies are determined by ordinary
+distance at most \(a\). The long graph uses exactly \((a+1)t\) colors
+by coloring positions modulo \(a+1\). The difference of the two
+palette sizes, divided by \(p\), tends to \(1/4\) as \(a\to\infty\).
+Furthermore, fix \(A>0\) and take \(\ell>a\lceil Ap\rceil+a+1\).
+Every nonempty set of size at most \(Ap\) leaves a run of at least
+\(a\) empty bags, since a shorter run after each occupied bag would give
+at most \(a\) positions per occupied bag. A vertex of the first occupied bag after the run
+has internal degree at most \((a+1)t-1\).
+
+Local edge counts alone also permit a larger chromatic ratio than
+\(\sqrt{1-\sigma}\) for some fixed neighborhood sparsities \(\sigma\).
+Take a fixed triangle-free graph \(T\) of maximum degree \(d\). In
+\(T[K_t]\) one has \(p=(d+1)t\), \(\chi\ge t|T|/\alpha(T)\), and a
+vertex above a position of degree \(j\) has
+\[
+ e(G[N(v)])=\binom{t-1}{2}+j\binom t2+jt(t-1).
+\]
+The expression increases with \(j\). At \(j=d\) it is at most
+\((3d+1)\binom{p-1}{2}/(d+1)^2\). Subtracting the former expression
+from the latter gives \(d(d-1)(3(d+1)t-2)/(2(d+1)^2)\).
+It suffices to choose \(|T|/\alpha(T)>\sqrt{3d+1}\).
+
+For completeness, put \(D=10^6,\ x=4\log D/D\) and expose an
+\(m\)-vertex random graph with edge probability \(D/m\). The expected
+number of independent \(\lceil xm\rceil\)-sets is at most
+\(\exp(mx[\log(e/x)-Dx/2]+o(m))=o(1)\).
+The expected triangle count is \(O_D(1)\), and a binomial tail bound
+gives expected proportion of vertices of degree greater than \(2D\)
+at most \(e^{-D/3}\). Markov's inequality gives positive probability
+of fewer than \(m/4\) triangles, fewer than \(m/4\) high-degree
+vertices, and no such independent set. Remove the high-degree vertices
+and one vertex of each remaining triangle. The resulting \(T\) has
+\(d\le2D\) and \(|T|/\alpha(T)\ge(1-o(1))D/(8\log D)>\sqrt{6D+1}\).
+Fix a sufficiently large instance and let \(t\to\infty\). With
+\(\sigma=1-(3d+1)/(d+1)^2\), the asserted excess over
+\(\sqrt{1-\sigma}\,\Delta\) is linear in \(t\).
+
+\subsection{Criticality, fractional gaps, and invisible matchings}
+Let \(J_t\) be the join of \(t\) disjoint copies of \(C_5\), and let
+\(G_{s,t}=C_5[K_s\vee J_t]\), with \(s,t\ge1\). A bag has a universal
+vertex, clique number \(s+2t\), and chromatic demand \(B=s+3t\).
+Across the outer cycle a color meets at most two positions, and the
+five nonconsecutive position pairs serve two demands at every position
+in five colors. Repeating this schedule and using an ordinary
+three-coloring for one odd remaining demand gives
+\[
+ \begin{aligned}
+ p&=3(s+5t), & w&=2(s+2t),\\
+ \chi&=\ceil{5B/2}, & \chi_f&=\tfrac52(s+5t/2).
+ \end{aligned}
+\]
+Here \(\chi_f\) is the fractional chromatic number. Within a bag put
+dual weight one on clique vertices and \(1/2\) on cycle vertices.
+Every independent set in the bag has weight at most one, and halving
+all these weights gives a feasible global dual. For the matching upper
+bound, color each constituent five-cycle fractionally by its five
+independent pairs of weight \(1/2\), and use singletons on the clique.
+Replicate this bag coloring at half weight on each outer nonconsecutive
+pair. Every position is covered twice. This proves the formula.
+
+When \(B\) is odd, deleting any vertex drops its bag demand by one.
+After \((B-1)/2\) complete schedules the four remaining positions form
+a path requiring two colors. Thus the graph is vertex-critical.
+With \(R_*= (p+w)/2\) we have \(R_*-\chi_f=13t/4\) and
+\(\chi-\chi_f=5t/4+\rho\), \(\rho\in\{0,1/2\}\). Given fixed
+\(0<\eta\le1/2\), choose \(2t/\eta\le s<2t/\eta+2\) making \(B\)
+odd. Then \(\chi_f\ge(1-\eta)R_*\) while
+\[
+ \liminf_{t\to\infty}\frac{\chi-\chi_f}{p}
+          \ge\frac5{4(15+6/\eta)}>0.
+\]
+A fixed relative proximity to fractional equality thus allows a linear
+integrality gap even in connected vertex-critical graphs.
+
+For \(t=7s-1\), the same construction gives
+\[
+ \begin{aligned}
+ n&=180s-25,&p&=108s-15,& w&=30s-4=(n+1)/6,\\
+ K&=69s-9,& h&=n-2K=42s-7,&\chi&=55s-7 .
+ \end{aligned}
+\]
+In particular \(n-3(h+w)=8-36s<0\). The minimum degree of \(G\) is
+\(p-3\ge K\), and \(\delta(\co G)=n-p=h+w+1\). Thus vertex-criticality
+and both core degree inequalities can hold while this proposed positive
+margin fails. The graph is critical for its own chromatic number and
+satisfies \(\chi<K\).
+
+Finally take a complete multipartite core with \(a\) independent parts
+of fixed size \(s\ge2\). Add isolates so that \(p/n\to P\) for a
+prescribed \(1/2<P<2/3\). The core has \(sa\) vertices,
+\(p=sa-s+1\), and \(w=\chi=a\). It partitions transversally into
+\(s\) cliques of order \(a\), each using one vertex from every part.
+In the complement these cliques are empty internally and every
+cross-pair of them induces just a matching. In any bounded equitable
+refinement respecting the transversal cliques and the isolates,
+complementary densities between linear core cells tend to zero as
+\(a\to\infty\). Thus a rule using only internal edges and cross-edges from
+positive-density pairs can certify
+at most one core vertex per color. For every fixed class cap this
+would consume \(sa>K\) labels, with a linear shortfall. A vanishing
+exceptional fraction does not absorb that shortfall. In the actual
+graph the original parts give a coloring with \(a\) colors. This is
+exactly where the hypothesis \(\omega(G)=o(\epsilon a_{\rm cell})\)
+in the embedding step of Lemma~\ref{lem:regular} was used.
+
+\section{Finite checks and scope}
+The covering and gluing arguments above prove the assertions at
+unbounded orders. The accompanying Python program checks their finite
+ingredients with integer or rational arithmetic. For three cells it
+enumerates 3,645 weighted programs, inspecting 4,002 optimal vertices
+above the constant threshold. For 80 further programs on four to seven
+cells it checks primal and dual certificates, including the sparse-set
+conclusion at all 13 equalities above the threshold. It tests 1,602
+two-erasure replacements and all 526,919 unordered pairs of labeled
+graphs on common index sets of orders two through five. In a separate
+116-vertex example, one outsider meets every original pair in each of
+two parts. Two repairs give a proper 24-coloring with at most five
+vertices per color. The program also computes the independence number
+of the 29-vertex odd core and checks its degree threshold in five
+joined hosts. These computations test particular finite claims. The
+quantifiers in Theorem~\ref{th:main} come from its analytic proof.
+
+The small-clique constant and the order threshold in that theorem
+depend on the fixed positive degree density. The proof gives no
+uniform conclusion as \(n/(\Delta+1)\) tends to infinity. At positive
+density it also leaves intermediate linear clique sizes between the
+small-clique region and the large-clique bands. The factor threshold in Corollary~\ref{cor:factor} uses a linear set of
+universal vertices throughout.
+
+\paragraph{Author contributions and use of AI.}
+Qian Peng and Peiwei Wu conceived the research program, posed the problems, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+
+\begin{thebibliography}{99}
+\bibitem{adlry}
+N. Alon, R. A. Duke, H. Lefmann, V. Rödl and R. Yuster,
+\doi{10.1006/jagm.1994.1005}{The algorithmic aspects of the regularity lemma},
+\emph{Journal of Algorithms} \textbf{16} (1994), no.~1, 80--109.
+
+\bibitem{aes}
+B. Andrásfai, P. Erdős and V. T. Sós,
+\doi{10.1016/0012-365X(74)90133-2}{On the connection between chromatic number, maximal clique and minimal degree of a graph},
+\emph{Discrete Mathematics} \textbf{8} (1974), no.~3, 205--218.
+
+\bibitem{bms}
+J. Balogh, T. Molla and M. Sharifzadeh,
+\doi{10.1002/rsa.20670}{Triangle factors of graphs without large independent sets and of weighted graphs},
+\emph{Random Structures \& Algorithms} \textbf{49} (2016), no.~4, 669--693.
+
+\bibitem{brandt}
+S. Brandt, \doi{10.1016/j.disc.2009.05.021}{Triangle-free graphs whose independence number equals the degree},
+\emph{Discrete Mathematics} \textbf{310} (2010), no.~3, 662--669.
+
+\bibitem{ek}
+K. Edwards and A. D. King, \doi{10.37236/2666}{A superlocal version of Reed's conjecture},
+\emph{Electronic Journal of Combinatorics} \textbf{21} (2014), no.~4, Paper P4.48, 18~pp.
+
+\bibitem{ehss}
+P. Erdős, A. Hajnal, V. T. Sós and E. Szemerédi,
+\doi{10.1007/BF02579342}{More results on Ramsey--Turán type problems},
+\emph{Combinatorica} \textbf{3} (1983), no.~1, 69--81.
+
+\bibitem{flz}
+J. Fox, P.-S. Loh and Y. Zhao,
+\doi{10.1007/s00493-014-3025-3}{The critical window for the classical Ramsey--Turán problem},
+\emph{Combinatorica} \textbf{35} (2015), no.~4, 435--476.
+
+\bibitem{hall}
+P. Hall, \doi{10.1112/jlms/s1-10.37.26}{On representatives of subsets},
+\emph{Journal of the London Mathematical Society}, first series,
+\textbf{10} (1935), no.~1, 26--30.
+
+\bibitem{hhwy}
+J. Han, P. Hu, G. Wang and D. Yang,
+\doi{10.1017/S0963548323000081}{Clique-factors in graphs with sublinear \(\ell\)-independence number},
+\emph{Combinatorics, Probability and Computing} \textbf{32} (2023), no.~4, 665--681.
+
+\bibitem{hax01}
+P. E. Haxell, \doi{10.1017/S0963548301004758}{A note on vertex list colouring},
+\emph{Combinatorics, Probability and Computing} \textbf{10} (2001), no.~4, 345--347.
+
+\bibitem{hax04}
+P. E. Haxell, \doi{10.1017/S0963548304006157}{On the strong chromatic number},
+\emph{Combinatorics, Probability and Computing} \textbf{13} (2004), no.~6, 857--865.
+
+\bibitem{hjk}
+E. Hurley, R. de Joannis de Verclos and R. J. Kang,
+\doi{10.19086/aic.2022.7}{An improved procedure for colouring graphs of bounded local density},
+\emph{Advances in Combinatorics} (2022), Paper No.~7, 33~pp.
+
+\bibitem{jin}
+G. Jin, \doi{10.1017/S0963548300000845}{Triangle-free graphs with high minimal degrees},
+\emph{Combinatorics, Probability and Computing} \textbf{2} (1993), no.~4, 479--490.
+
+\bibitem{ks}
+C. Knierim and P. Su, \doi{10.1016/j.jctb.2020.12.006}{\(K_r\)-factors in graphs with low independence number},
+\emph{Journal of Combinatorial Theory, Series B} \textbf{148} (2021), 60--83.
+
+\bibitem{kohl}
+A. Kohl and I. Schiermeyer,
+\doi{10.1016/j.disc.2009.05.025}{Some results on Reed's conjecture about \(\omega,\Delta,\) and \(\chi\) with respect to \(\alpha\)},
+\emph{Discrete Mathematics} \textbf{310} (2010), no.~9, 1429--1438.
+
+\bibitem{lyle}
+J. Lyle, \doi{10.37236/3881}{A note on independent sets in graphs with large minimum degree and small cliques},
+\emph{Electronic Journal of Combinatorics} \textbf{21} (2014), no.~2, Paper P2.38, 17~pp.
+
+\bibitem{mv}
+S. Mattheus and J. Verstraete, \doi{10.4007/annals.2024.199.2.8}{The asymptotics of \(r(4,t)\)},
+\emph{Annals of Mathematics}, second series, \textbf{199} (2024), no.~2, 919--941.
+
+\bibitem{pw}
+Q. Peng and P. Wu, \emph{Reed's bound above two thirds of the order},
+preprint, December 9, 2026. \doi{10.5281/zenodo.24991036}{doi:10.5281/zenodo.24991036}.
+
+\bibitem{rabern}
+L. Rabern, \doi{10.1137/060659193}{A note on Reed's conjecture},
+\emph{SIAM Journal on Discrete Mathematics} \textbf{22} (2008), no.~2, 820--827.
+
+\bibitem{reed}
+B. Reed, \doi{10.1002/(SICI)1097-0118(199804)27:4<177::AID-JGT1>3.0.CO;2-K}{\(\omega,\Delta,\) and \(\chi\)},
+\emph{Journal of Graph Theory} \textbf{27} (1998), no.~4, 177--212.
+
+\bibitem{szeider}
+S. Szeider, \href{https://ac.tuwien.ac.at/files/pub/szeider-AC-2004.pdf}{On theorems equivalent with Kotzig's result on graphs with unique 1-factors},
+\emph{Ars Combinatoria} \textbf{73} (2004), 53--64.
+
+\bibitem{west}
+D. B. West, \doi{10.1016/j.ejc.2011.01.009}{A short proof of the Berge--Tutte formula and the Gallai--Edmonds structure theorem},
+\emph{European Journal of Combinatorics} \textbf{32} (2011), no.~5, 674--676.
+\end{thebibliography}
+\end{document}
+

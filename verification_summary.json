@@ -1,0 +1,146 @@
+{
+  "bounded_packing": {
+    "dense_block_example_order": 3200,
+    "exact_palettes": [
+      {
+        "clique_number": 5,
+        "closed_degree": 11,
+        "minimum_palettes_for_caps_3_to_6": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "order": 16
+      },
+      {
+        "clique_number": 6,
+        "closed_degree": 10,
+        "minimum_palettes_for_caps_3_to_6": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "order": 16
+      },
+      {
+        "clique_number": 4,
+        "closed_degree": 8,
+        "minimum_palettes_for_caps_3_to_6": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "order": 14
+      }
+    ],
+    "exhaustive_labeled_order": 5,
+    "graphs_checked": 1144,
+    "joined_cycle_examples": 4,
+    "rooted_cycle_pairs": 12,
+    "seeded_graphs_per_order_6_to_8": 40
+  },
+  "covering_programs": {
+    "cap_four_grid_cases": [
+      765,
+      2397
+    ],
+    "cap_four_polytope_vertices": 47,
+    "cap_four_programs_and_equalities": [
+      672,
+      120
+    ],
+    "four_to_seven_cells": {
+      "certified_programs": 80,
+      "equalities_above_threshold": 13
+    },
+    "three_cells": {
+      "optimal_vertices_above_threshold": 4002,
+      "programs": 3645
+    },
+    "two_erasure_exchanges": 1602
+  },
+  "extremal_examples": {
+    "band_vertices": 27,
+    "capacity_and_pairs": {
+      "class_caps": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "strict_bands": 9,
+      "two_component_masses": 4
+    },
+    "incidence_cycles": {
+      "shore_sizes": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "matching_templates": 42,
+    "neighborhoods": {
+      "regular_base_order": 8,
+      "short_cycle_expansions": 10,
+      "unequal_degree_expansions": 3
+    },
+    "star_examples": 88,
+    "twin_collapse_probabilities": [
+      "9/64",
+      "1375/7776",
+      "405769/2097152",
+      "203069511/1000000000"
+    ],
+    "uniform_pair_marginals": [
+      {
+        "factors_over_all_splits": 64,
+        "host_order": 10,
+        "pair_probability_per_label": "1/20"
+      },
+      {
+        "factors_over_all_splits": 768,
+        "host_order": 16,
+        "pair_probability_per_label": "1/48"
+      }
+    ]
+  },
+  "packing_and_alignment": {
+    "component_parameter_pairs": 3159,
+    "matching_layer_pairs": 526919,
+    "packing_and_templates": {
+      "connected_labeled_templates": 771,
+      "five_vertex_graphs": 1024,
+      "independence_three_degree_cases": 15,
+      "independent_part_hall_cases": 15
+    },
+    "shared_palette_boards": 1080,
+    "sharp_factor": {
+      "core_order": 29,
+      "degree": 10,
+      "host_clique_sizes": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "independence": 10,
+      "recurrence_steps": 9
+    },
+    "triple_reservations": 34278,
+    "two_part_coloring": {
+      "labels": 24,
+      "largest_class": 5,
+      "order": 116,
+      "repaired_parts": 2
+    }
+  },
+  "status": "passed"
+}

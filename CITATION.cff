@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript listed under preferred-citation."
+type: software
+title: "Exact Reed colorings at every positive degree density for small cliques"
+version: "1.0.0"
+date-released: "2026-12-09"
+authors:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+contact:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+keywords:
+  - "Graph coloring"
+  - "Reed's conjecture"
+  - "Clique factors"
+  - "Ramsey–Turán theory"
+  - "Regularity lemma"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Exact Reed colorings at every positive degree density for small cliques"
+  authors:
+    - family-names: Peng
+      given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+  year: 2026
+  date-released: "2026-12-09"
+  version: "1.0.0"
+  license: CC-BY-4.0
+  filename: "exact_reed_positive_density.pdf"
